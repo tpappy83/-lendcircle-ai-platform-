@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible defect in LendCircle AI.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post credentials, real borrower/lender records, financial identifiers, or security vulnerabilities. Report vulnerabilities privately under SECURITY.md."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options: [Borrower workflow, Lender workflow, AI output or explanation, Authentication or authorization, Supabase or database, API or integration, UI or accessibility, Documentation or tooling, Other or not yet implemented]
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual behavior
+      description: Describe what happened using synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include version or commit, sanitized inputs, and precise steps.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, deployment or local environment, relevant version; no secrets.
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Financial, fairness, privacy or accessibility impact
+      description: Describe potential effects without disclosing sensitive information.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove personal data, tokens and account identifiers.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I have removed sensitive financial data, credentials, and private user information.
+          required: true
+        - label: This is not a vulnerability disclosure that should be reported privately.
+          required: true

@@ -1,0 +1,51 @@
+name: Feature request
+description: Propose a scoped improvement to the LendCircle AI platform.
+title: "[Feature] "
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Proposal summary
+      placeholder: Explain repayment terms in plain language
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature area
+      options: [Borrower experience, Lender experience, Loan lifecycle, Financial education, AI assistance, Risk and fairness, Security and privacy, Supabase or backend, Accessibility, Developer experience, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem and intended beneficiaries
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior and user flow
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Testable acceptance criteria
+      description: Include expected success and failure behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Financial, legal, fairness, AI and privacy review
+      description: Discuss human oversight, explainability, consent, data minimization, authorization and applicable compliance questions. Do not assume regulatory approval.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, alternatives and rollout
+      description: Identify what is proposed versus already implemented.
+    validations:
+      required: false
