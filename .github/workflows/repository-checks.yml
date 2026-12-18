@@ -1,0 +1,66 @@
+name: LendCircle repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lendcircle-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-validation:
+    name: Validate repository and community files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate required documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s LICENSE
+          echo "Required repository documents found."
+
+      - name: Check for whitespace errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check HEAD^ HEAD 2>/dev/null || git diff --check
+
+      - name: Validate GitHub YAML configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -r yaml -e '
+            paths = Dir.glob(".github/{workflows,ISSUE_TEMPLATE,DISCUSSION_TEMPLATE}/**/*.{yml,yaml}")
+            abort "No GitHub YAML files found" if paths.empty?
+            paths.each do |path|
+              YAML.load_file(path, aliases: false)
+              puts "Valid YAML: #{path}"
+            end
+          '
+
+      - name: Report future application CI requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then
+            echo "Application manifest detected. Add explicit install, lint, typecheck, test, and build steps after confirming scripts and lockfile."
+          else
+            echo "No package.json found. Application build and test checks are not configured yet."
+          fi
+          if [ -d supabase ]; then
+            echo "Supabase directory detected. Add migration and policy tests when local test infrastructure is available."
+          fi
